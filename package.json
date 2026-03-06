@@ -1,0 +1,106 @@
+{
+  "name": "java-snippet-helper",
+  "displayName": "java-snippet-helper",
+  "description": "",
+  "version": "0.0.1",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourname/java-snippet-helper.git"
+  },
+  "engines": {
+    "vscode": "^1.105.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+  "name": "java-snippet-helper",
+  "displayName": "Java Snippet Helper",
+  "description": "Quickly insert Java main method, class, and getter/setter templates.",
+  "version": "0.0.1",
+  "publisher": "yourname",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "activationEvents": [
+    "onCommand:javaSnippet.insertMain",
+    "onCommand:javaSnippet.insertGetterSetter",
+    "onCommand:javaSnippet.insertClass"
+  ],
+  "main": "./out/extension.js",
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "typescript": "^4.9.0",
+    "@types/node": "^16.11.7",
+    "vscode": "^1.1.45"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "javaSnippet.insertMain",
+        "title": "Insert Java Main Method"
+      },
+      {
+        "command": "javaSnippet.insertGetterSetter",
+        "title": "Insert Getter and Setter Template"
+      },
+      {
+        "command": "javaSnippet.insertClass",
+        "title": "Insert Java Class Template"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "javaSnippet.insertMain",
+          "group": "navigation",
+          "when": "resourceExtname == .java"
+        },
+        {
+          "command": "javaSnippet.insertGetterSetter",
+          "group": "navigation",
+          "when": "resourceExtname == .java"
+        },
+        {
+          "command": "javaSnippet.insertClass",
+          "group": "navigation",
+          "when": "resourceExtname == .java"
+        }
+      ]
+    }
+  }
+},
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.105.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@typescript-eslint/eslint-plugin": "^8.45.0",
+    "@typescript-eslint/parser": "^8.45.0",
+    "eslint": "^9.36.0",
+    "esbuild": "^0.25.10",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.9.3",
+    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
